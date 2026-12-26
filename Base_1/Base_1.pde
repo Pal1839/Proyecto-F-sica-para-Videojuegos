@@ -1,4 +1,19 @@
-//Spring endings //<>//
+/****************************************************************************** //<>//
+* GRADO EN DISEÑO Y DESARROLLO DE VIDEOJUEGOS – FÍSICA PARA VIDEOJUEGOS
+* Proyecto Final de la asignatura
+* Curso académico: 2026/2027
+********************** Estudiante 1 ******************************************
+* Nombre y apellidos: Eva de la Paz Florido
+* DNI: 51016066L
+********************** Estudiante 2 ******************************************
+* Nombre y apellidos: Paloma García Navas
+* DNI: 50377091F
+******************************************************************************
+* Resumen: Explicar aquí brevemente en qué consiste la animación.
+*****************************************************************************/
+
+
+//Spring endings
 PVector[] ma, mb;   // Spring endings in global reference system   
 PVector[] mblocal;  // Position of mb spring endings in the local reference system of the box 
 
@@ -302,7 +317,7 @@ void draw()
   {
     line(ma[i].x, ma[i].y, mb[i].x, mb[i].y);
   }
-
+  
   //Draw bullet
   if (fire)
   {
