@@ -2,6 +2,9 @@
 PVector[] ma, mb;   // Spring endings in global reference system   
 PVector[] mblocal;  // Position of mb spring endings in the local reference system of the box 
 
+//Static shapes
+
+
 //Box settings
 int boxSide = 25;        // Side of the square box
 float boxMass  = 1.0;    // Total mass of the box
@@ -288,6 +291,10 @@ void draw()
   rotate(boxRot);
   rect(-boxSide/2, -boxSide/2, boxSide*3, boxSide);
   popMatrix();
+  
+  //Draw triangles
+  fill(200,0,55);
+  triangle(3,6,300,50,3,50);
   
   //Draw springs
   stroke(0);
