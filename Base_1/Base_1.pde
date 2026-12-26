@@ -309,7 +309,9 @@ void draw()
   
   //Draw triangles
   fill(200,0,55);
-  triangle(3,6,300,50,3,50);
+  triangle(0,150,0,270,200,270);
+  fill(200,0,55);
+  triangle(480,150,480,270,280,270);
   
   //Draw springs
   stroke(0);
