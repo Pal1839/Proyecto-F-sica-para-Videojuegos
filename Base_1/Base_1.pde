@@ -21,9 +21,10 @@ PVector[] mblocal;  // Position of mb spring endings in the local reference syst
 
 
 //Box settings
-int boxSide = 25;        // Side of the square box
+float a = 25.0;        // Altura del rectángulo
+float b = a*8;          // Ancho del rectángulo 
 float boxMass  = 1.0;    // Total mass of the box
-float boxInertia = 1/6.0 * boxMass * boxSide * boxSide;  // Inertia for a square shape 
+float boxInertia = 1/12.0 * boxMass * (a*a + b*b);  // Inertia for a square shape 
 
 //Cannon and bullet
 int cannonX = 360;                 // X position of the cannon
@@ -129,7 +130,7 @@ void setup()
 
   //Initialize box
   boxPos = new PVector(width/2, height/2);
-  boxRot = 45*PI/180;
+  boxRot = 0;
   boxVel = new PVector(0.0, 0.0);
   boxOmega = 0;
   
@@ -138,18 +139,16 @@ void setup()
   bulletPosNew = new PVector(0.0, 0.0);
 
   //Initialize springs
-  ma = new PVector[4];
-  ma[0] = new PVector(10, 10);
-  ma[1] = new PVector(width-10, 10);
-  ma[2] = new PVector(width-10, height-10);
-  ma[3] = new PVector(10, height-10);
-  mblocal = new PVector[4];
-  mblocal[0] = new PVector(-boxSide/2, -boxSide/2);
-  mblocal[1] = new PVector(boxSide/2, -boxSide/2);
-  mblocal[2] = new PVector(boxSide/2, boxSide/2);
-  mblocal[3] = new PVector(-boxSide/2, boxSide/2);
-  mb = new PVector[4];
-  for (int i = 0; i < 4; i++)
+  ma = new PVector[2];
+  ma[0] = new PVector(0, height/2.0);
+  ma[1] = new PVector(width, height/2.0);
+  
+  mblocal = new PVector[2];
+  mblocal[0] = new PVector(-b / 2.0, 0);
+  mblocal[1] = new PVector(b / 2.0, 0);
+
+  mb = new PVector[2];
+  for (int i = 0; i < 2; i++)
   {
     mb[i] = new PVector(0, 0);
     mb[i].set(mblocal[i]);
@@ -215,7 +214,7 @@ void draw()
     float torque = 0;
     
     //Accumulate spring forces
-    for (int i=0; i<4; i++)
+    for (int i=0; i<2; i++)
     {
       PVector springForce = SpringForce(mb[i], ma[i], l0, k);
       force.add(springForce);
@@ -231,7 +230,7 @@ void draw()
     boxRot += h * boxOmega;
   
     //Recompute spring end points
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < 2; i++)
     {
       mb[i].set(mblocal[i]);
       mb[i].rotate(boxRot);
@@ -254,7 +253,7 @@ void draw()
     PVector colNormal = new PVector();
     
     // Loop through all sides of the cube and execute ray-segment intersections
-    for (int i=0; i<4; i++)
+    for (int i=0; i<2; i++)
     {
       PVector thisPos = new PVector();
       PVector thisNormal = new PVector();
@@ -292,19 +291,15 @@ void draw()
   fill(255, 0, 0);
   rect(cannonX-10, height-20, 20, 40);
   
-  //Draw spring endings
-  fill(0);
-  for (int i = 0; i < 4; i++)
-  {
-    rect(ma[i].x - 10, ma[i].y - 10, 20, 20);
-  }
+  
 
   //Draw box
   fill(0, 0, 255);
   pushMatrix();
   translate(boxPos.x, boxPos.y);
   rotate(boxRot);
-  rect(-boxSide/2, -boxSide/2, boxSide*3, boxSide);
+  rectMode(CENTER);
+  rect(0, 0, b, a);
   popMatrix();
   
   //Draw triangles
@@ -315,7 +310,7 @@ void draw()
   
   //Draw springs
   stroke(0);
-  for (int i = 0; i < 4; i++)
+  for (int i = 0; i < 2; i++)
   {
     line(ma[i].x, ma[i].y, mb[i].x, mb[i].y);
   }
