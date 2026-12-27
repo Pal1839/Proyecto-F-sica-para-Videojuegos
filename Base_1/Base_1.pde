@@ -17,7 +17,7 @@
 PVector[] ma, mb;   // Spring endings in global reference system   
 PVector[] mblocal;  // Position of mb spring endings in the local reference system of the box 
 
-//Static shapes
+//Orientation and velocity of the cannon
 
 
 //Box settings
@@ -31,7 +31,9 @@ PVector bulletPos, bulletPosNew;   // Position of the bullet in times t-1 (bulle
 int bulletVel = -1200;             // Current velocity of the bullet
 float bulletMass = 0.06;           // Mass of the bullet
 float restitution = 0.5;           // Coefficient of restitution to compute the impulse 
-
+float cannonTheta = 0;               // angle of the cannon, in radians
+float cannonDeltaTheta = PI / 100.0; // change of angle per step
+int cannonDeltaV = 10;               // change of velocity per step
 //Box kinematics
 PVector boxPos, boxVel;            // Position and velocity of the center of mass of the box
 float boxRot, boxOmega;            // Rotation and angular velocity of the box
@@ -289,7 +291,7 @@ void draw()
   background(255);
 
   //Draw cannon
-  fill(255, 0, 0);
+  fill(72, 84, 102);
   rect(cannonX-10, height-20, 20, 40);
   
   //Draw spring endings
