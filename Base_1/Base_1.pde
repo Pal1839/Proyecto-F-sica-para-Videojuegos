@@ -1,4 +1,4 @@
-/****************************************************************************** //<>//
+/****************************************************************************** //<>// //<>//
 * GRADO EN DISEÑO Y DESARROLLO DE VIDEOJUEGOS – FÍSICA PARA VIDEOJUEGOS
 * Proyecto Final de la asignatura
 * Curso académico: 2026/2027
@@ -97,7 +97,7 @@ float CollisionTest(PVector a0, PVector a1, PVector b, PVector c, PVector p, PVe
     return -1.0;
   }
   
-  N.set(PVector.sub(c, b));
+  N.set(PVector.sub(c, b)); //<>//
   N.normalize(); //<>//
   N.rotate(PI / 2.0);
   
@@ -287,7 +287,7 @@ void draw()
   // RENDERING
   ///////////////////////////////////////////////////
 
-  background(255);
+  background(143, 234, 255);
 
   //Draw cannon
   fill(72, 84, 102);
