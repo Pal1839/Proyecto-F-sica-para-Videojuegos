@@ -162,24 +162,24 @@ void setup()
 void draw()
 {
   //Update cannon
-  if (keyPressed)
+    if (keyPressed)
   {
     if (key == CODED)
     {
-      if (keyCode == LEFT)
+      if (keyCode == UP)
       {
-        cannonX = cannonX - 2;
-        if (cannonX < 20)
+        cannonTheta = cannonTheta + cannonDeltaTheta;
+        if (cannonTheta > PI/2)
         {
-          cannonX = 20;
+          cannonTheta = PI/2;
         }
       }
-      else if (keyCode == RIGHT)
+      else if (keyCode == DOWN)
       {
-        cannonX = cannonX + 2;
-        if (cannonX > width-20)
+        cannonTheta = cannonTheta - cannonDeltaTheta;
+        if (cannonTheta < 0)
         {
-          cannonX = width-20;
+          cannonTheta = 0;
         }
       }
     }
@@ -268,6 +268,7 @@ void draw()
         colPos.set(thisPos);
         colNormal.set(thisNormal);
       }
+      
     }
 
     // COLLISION RESPONSE
@@ -283,6 +284,8 @@ void draw()
     }
   }
   
+
+
   ///////////////////////////////////////////////////
   // RENDERING
   ///////////////////////////////////////////////////
@@ -320,7 +323,7 @@ void draw()
   //Draw bullet
   if (fire)
   {
-    fill(0, 255, 0);
+    fill(255);
     ellipse(bulletPosNew.x, bulletPosNew.y, 10, 10);
   }
   
