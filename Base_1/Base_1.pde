@@ -27,14 +27,16 @@ float boxMass  = 1.0;    // Total mass of the box
 float boxInertia = 1/12.0 * boxMass * (a*a + b*b);  // Inertia for a square shape 
 
 //Cannon and bullet
-int cannonX = 360;                 // X position of the cannon
+int cannonX = 240;                 // X position of the cannon
+int cannonY = 0;
 PVector bulletPos, bulletPosNew;   // Position of the bullet in times t-1 (bulletPos) and t (bulletPosNew)
 int bulletVel = -1200;             // Current velocity of the bullet
 float bulletMass = 0.06;           // Mass of the bullet
 float restitution = 0.5;           // Coefficient of restitution to compute the impulse 
 float cannonTheta = 0;               // angle of the cannon, in radians
 float cannonDeltaTheta = PI / 100.0; // change of angle per step
-int cannonDeltaV = 10;               // change of velocity per step
+int cannonDeltaV = 10;                 // change of velocity per step
+
 //Box kinematics
 PVector boxPos, boxVel;            // Position and velocity of the center of mass of the box
 float boxRot, boxOmega;            // Rotation and angular velocity of the box
@@ -270,6 +272,8 @@ void draw()
       }
       
     }
+    //Collision with a triangle
+    
 
     // COLLISION RESPONSE
     if (collision)
@@ -294,7 +298,9 @@ void draw()
 
   //Draw cannon
   fill(72, 84, 102);
-  rect(cannonX-10, height-20, 20, 40);
+  rotate(cannonTheta);
+  rectMode(CENTER);
+  rect(cannonX, cannonY, 20, 40);
   
   
 
