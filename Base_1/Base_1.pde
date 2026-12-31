@@ -27,7 +27,7 @@ float boxMass  = 1.0;    // Total mass of the box
 float boxInertia = 1/12.0 * boxMass * (a*a + b*b);  // Inertia for a square shape 
 
 //Cannon and bullet
-int cannonX = 240;                 // X position of the cannon
+int cannonX = 0;                 // X position of the cannon
 int cannonY = 0;
 PVector bulletPos, bulletPosNew;   // Position of the bullet in times t-1 (bulletPos) and t (bulletPosNew)
 int bulletVel = -1200;             // Current velocity of the bullet
@@ -101,7 +101,7 @@ float CollisionTest(PVector a0, PVector a1, PVector b, PVector c, PVector p, PVe
   
   N.set(PVector.sub(c, b)); //<>//
   N.normalize(); //<>//
-  N.rotate(PI / 2.0);
+  N.rotate(PI/2.0);
   
   return t;
 }
@@ -171,9 +171,9 @@ void draw()
       if (keyCode == UP)
       {
         cannonTheta = cannonTheta + cannonDeltaTheta;
-        if (cannonTheta > PI/2)
+        if (cannonTheta > PI)
         {
-          cannonTheta = PI/2;
+          cannonTheta = PI;
         }
       }
       else if (keyCode == DOWN)
@@ -298,9 +298,12 @@ void draw()
 
   //Draw cannon
   fill(72, 84, 102);
+  pushMatrix();
+  translate(cannonX,cannonY);
   rotate(cannonTheta);
-  rectMode(CENTER);
-  rect(cannonX, cannonY, 20, 40);
+  rectMode(CORNER);
+  rect(cannonX+240, cannonY, 40, 20);
+  popMatrix();
   
   
 
